@@ -14,7 +14,8 @@ local tileDepthHelper = {}
 --- backwards compat with older loenn versions ---
 
 local currentLoennVersion = meta.version
-local beforeV106 = currentLoennVersion < version("v1.0.6")
+local isDevLoenn = currentLoennVersion == version("v0.0.0-dev")
+local beforeV106 = not isDevLoenn and currentLoennVersion < version("v1.0.6")
 
 function tileDepthHelper.autotiler_getQuads_compat(x, y, tiles, meta, tileMeta, airTile, emptyTile, wildcard, defaultQuad, defaultSprite, checkTile)
     -- versions before v1.0.6 had a `meta` argument instead of a `tileMeta` argument
